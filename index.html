@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Segurança: só permite scripts e estilos do próprio site, sem inline -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Lista de tarefas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#nova-tarefa">Ir para o campo de nova tarefa</a>
+
+  <main class="app">
+    <h1>Lista de tarefas</h1>
+    <p class="resumo" id="resumo">Nenhuma tarefa ainda.</p>
+
+    <form id="form" novalidate>
+      <label for="nova-tarefa">Nova tarefa</label>
+      <div class="linha">
+        <input id="nova-tarefa" name="tarefa" type="text" maxlength="120"
+               autocomplete="off" aria-describedby="erro dica" required>
+        <button type="submit" class="primario">Adicionar</button>
+      </div>
+      <p id="dica" class="dica">Até 120 caracteres.</p>
+      <p id="erro" class="erro" role="alert"></p>
+    </form>
+
+    <section aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista" class="visually-hidden">Tarefas</h2>
+
+      <div class="filtros" role="group" aria-label="Filtrar tarefas">
+        <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas <span class="n" data-n="todas">0</span></button>
+        <button type="button" class="filtro" data-filtro="pendentes" aria-pressed="false">Pendentes <span class="n" data-n="pendentes">0</span></button>
+        <button type="button" class="filtro" data-filtro="concluidas" aria-pressed="false">Concluídas <span class="n" data-n="concluidas">0</span></button>
+      </div>
+
+      <ul id="lista" class="lista"></ul>
+      <p id="vazio" class="vazio"></p>
+
+      <div id="desfazer" class="desfazer" role="group" aria-label="Desfazer remoção" hidden>
+        <span id="desfazer-msg"></span>
+        <button type="button" id="desfazer-btn" class="primario">Desfazer</button>
+      </div>
+    </section>
+
+    <button type="button" id="limpar" class="secundario" hidden>Remover tarefas concluídas</button>
+
+    <!-- Anuncia ações para leitores de tela -->
+    <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <noscript><p class="erro">Este aplicativo precisa de JavaScript para funcionar.</p></noscript>
+  </main>
+</body>
+</html>

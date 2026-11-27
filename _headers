@@ -1,0 +1,14 @@
+# Cabeçalhos HTTP de segurança.
+# Funciona em: Netlify e Cloudflare Pages (arquivo na raiz do site publicado).
+# NÃO funciona no GitHub Pages, que não permite cabeçalhos personalizados.
+# No GitHub Pages, a proteção vem da <meta> CSP do index.html.
+
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
